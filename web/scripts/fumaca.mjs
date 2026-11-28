@@ -103,6 +103,8 @@ let seq = 0;
 const pend = new Map();
 let arquivoParaEscolher = null;
 const externas = [];
+// Unica origem externa permitida: o beacon do Cloudflare Web Analytics (e o POST dele).
+const BEACON = /^https:\/\/(static\.cloudflareinsights\.com|cloudflareinsights\.com)\//;
 const erros = [];
 ws.addEventListener("message", (ev) => {
   const m = JSON.parse(ev.data);
@@ -114,7 +116,7 @@ ws.addEventListener("message", (ev) => {
     erros.push("console: " + m.params.args.map((a) => a.value ?? a.description).join(" "));
   } else if (m.method === "Network.requestWillBeSent") {
     const u = m.params.request.url;
-    if (!/^(data:|blob:|about:|chrome|devtools)/.test(u) && !u.startsWith(new URL(URL_APP).origin)) externas.push(u);
+    if (!/^(data:|blob:|about:|chrome|devtools)/.test(u) && !u.startsWith(new URL(URL_APP).origin) && !BEACON.test(u)) externas.push(u);
   } else if (m.method === "Page.javascriptDialogOpening") {
     // "Sair sem salvar?" (beforeunload) ao recarregar: confirma.
     void cdp("Page.handleJavaScriptDialog", { accept: true }).catch(() => undefined);
@@ -746,9 +748,12 @@ try {
   console.log("ERRO", e);
 } finally {
   // Avisos esperados do modo offline (a rede foi cortada de proposito).
-  const reais = erros.filter((e) => !/ERR_INTERNET_DISCONNECTED|Failed to fetch|net::ERR/.test(e));
+  // O beacon do Cloudflare so' aceita o dominio cadastrado: em 127.0.0.1 o POST dele
+  // leva erro de CORS. Isso nao acontece no site publicado (a CSP nao o bloqueia).
+  const reais = erros.filter((e) => !/ERR_INTERNET_DISCONNECTED|Failed to fetch|net::ERR/.test(e)
+    && !/cloudflareinsights\.com\/cdn-cgi\/rum/.test(e));
   ok(reais.length === 0, `nenhum erro no console (${reais.length})`);
-  ok(externas.length === 0, `nenhuma requisição a outro site (${externas.length})`);
+  ok(externas.length === 0, `nenhuma requisição a outro site além do beacon (${externas.length})`);
   for (const u of externas.slice(0, 10)) console.log("    ", u);
   for (const e of reais) console.log("   ", e);
   ws.close();

@@ -49,7 +49,7 @@
           {
             "@type": "Question",
             "name": "Meu PDF é enviado para algum servidor?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Não. O PDF é aberto, editado e salvo no próprio navegador pelo MuPDF compilado para WebAssembly. Não há servidor recebendo arquivos, nem analytics, nem requisição a sites externos." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Não. O PDF é aberto, editado e salvo no próprio navegador pelo MuPDF compilado para WebAssembly. Não há servidor recebendo arquivos. A única requisição a outro site é a contagem anônima de visitas (Cloudflare Web Analytics, sem cookies), que nunca vê o seu PDF." }
           },
           {
             "@type": "Question",
@@ -76,6 +76,7 @@
     ]
   }
   </script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d4cf1559ce294cb99bd2deec4d535e0b"}'></script>
 </head>
 <body>
   <header class="topo">
@@ -97,7 +98,7 @@
 
     <section class="caixa texto">
       <h2>O que é o EditPDFree</h2>
-      <p>O EditPDFree é um editor de PDF gratuito e de código aberto, em português. A versão web usa o <a href="https://mupdf.com">MuPDF</a> compilado para WebAssembly: o PDF é aberto, editado e salvo aqui mesmo, no navegador. Não há servidor recebendo arquivos, nem analytics, nem requisição a sites externos — fontes, ícones, o motor e o OCR vêm do próprio site.</p>
+      <p>O EditPDFree é um editor de PDF gratuito e de código aberto, em português. A versão web usa o <a href="https://mupdf.com">MuPDF</a> compilado para WebAssembly: o PDF é aberto, editado e salvo aqui mesmo, no navegador. Não há servidor recebendo arquivos, e fontes, ícones, o motor e o OCR vêm do próprio site. A única requisição a outro site é a contagem anônima de visitas (Cloudflare Web Analytics, sem cookies), que nunca vê o seu PDF.</p>
       <p>Além de PDF, ele abre imagens (PNG, JPEG, TIFF, WebP…) e documentos do Word, Excel e PowerPoint, HTML, EPUB e TXT, que viram PDF. No celular, digitaliza folhas pela câmera e monta o PDF.</p>
       <p>Depois da primeira visita, funciona sem internet e pode ser instalado como aplicativo (PWA). Desfazer e refazer (Ctrl+Z / Ctrl+Y) valem para todas as operações.</p>
     </section>
@@ -128,7 +129,7 @@
       </details>
       <details>
         <summary>Meu PDF é enviado para algum servidor?</summary>
-        <p>Não. O PDF é aberto, editado e salvo no próprio navegador pelo MuPDF compilado para WebAssembly. Não há servidor recebendo arquivos, nem analytics, nem requisição a sites externos.</p>
+        <p>Não. O PDF é aberto, editado e salvo no próprio navegador pelo MuPDF compilado para WebAssembly. Não há servidor recebendo arquivos. A única requisição a outro site é a contagem anônima de visitas (Cloudflare Web Analytics, sem cookies), que nunca vê o seu PDF.</p>
       </details>
       <details>
         <summary>Funciona sem internet?</summary>

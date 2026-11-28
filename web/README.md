@@ -4,9 +4,9 @@
 
 A versão web do [EditPDFree](https://github.com/RicardoBiazin/editpdfree): um editor de PDF gratuito e de código aberto, em português, que roda **inteiro no navegador**.
 
-**Seus arquivos não saem do seu computador.** O PDF é aberto, editado e salvo aqui mesmo, pelo [MuPDF](https://mupdf.com) compilado para WebAssembly ([MuPDF.js](https://www.npmjs.com/package/mupdf)). Não há servidor recebendo arquivos, nem analytics, nem requisição externa: fontes, ícones, o motor `.wasm` e o OCR são servidos pelo próprio site. Depois da primeira visita o app funciona sem internet (PWA instalável).
+**Seus arquivos não saem do seu computador.** O PDF é aberto, editado e salvo aqui mesmo, pelo [MuPDF](https://mupdf.com) compilado para WebAssembly ([MuPDF.js](https://www.npmjs.com/package/mupdf)). Não há servidor recebendo arquivos: fontes, ícones, o motor `.wasm` e o OCR são servidos pelo próprio site. A única requisição externa é o beacon do Cloudflare Web Analytics (contagem anônima de visitas, sem cookies, que nunca vê o PDF). Depois da primeira visita o app funciona sem internet (PWA instalável).
 
-Versão **0.7.1**.
+Versão **0.7.6**.
 
 **Página de apresentação:** https://editpdfree.biazin.com.br/sobre/ — estática, sem o app, aberta a buscadores (é a única parte indexável do site).
 
@@ -82,7 +82,7 @@ npm run fumaca          # abre o app de verdade e exercita abrir, anotar, mover,
                         # imagem, OCR, câmera (câmera falsa do Chrome), juntar PDFs (3 arquivos +
                         # o aberto, arrastar, Alt+seta, ordenar por nome, intervalo), modo
                         # offline e 390 px;
-                        # e confere que nenhuma requisição saiu para outro site
+                        # e confere que nenhuma requisição saiu para outro site (além do beacon do Cloudflare)
 npm run fumaca:portao   # o mesmo, passando antes pelo portão anti-robô
 npm run fumaca -- --dev # contra o `vite dev`
 ```
@@ -107,7 +107,7 @@ Dependências em tempo de execução: `mupdf` (AGPL-3.0), `tesseract.js` (Apache
 
 ## Publicar no Netlify
 
-O `netlify.toml` já configura: build `npm run build`, pasta `dist`, `.wasm` com `Content-Type: application/wasm`, cache longo para `/assets/*`, `sw.js` sem cache, e cabeçalhos de segurança — inclusive uma CSP que só permite script do próprio site mais `'wasm-unsafe-eval'` (necessário para o WebAssembly).
+O `netlify.toml` já configura: build `npm run build`, pasta `dist`, `.wasm` com `Content-Type: application/wasm`, cache longo para `/assets/*`, `sw.js` sem cache, e cabeçalhos de segurança — inclusive uma CSP que só permite script do próprio site, `'wasm-unsafe-eval'` (necessário para o WebAssembly) e o beacon do Cloudflare Web Analytics (`static.cloudflareinsights.com` em `script-src`, `cloudflareinsights.com` em `connect-src`).
 
 **Mudanças de cabeçalho na 0.2:**
 - A **CSP não mudou.** O tesseract.js é criado com `workerBlobURL: false` (o worker vem de `/ocr/worker.min.js`, não de um `blob:`), o núcleo tem o `.wasm` embutido e roda com o `'wasm-unsafe-eval'` que já existia, e os idiomas vêm de `/ocr/lang/` (`connect-src 'self'`).
