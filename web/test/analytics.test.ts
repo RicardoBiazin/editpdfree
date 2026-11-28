@@ -48,3 +48,15 @@ test("outras origens externas nao entram em links de recurso das paginas", () =>
     assert.deepEqual(carrega.map((m) => m[1]), [], `${nome}: nenhum recurso carregado de outro site`);
   }
 });
+
+test("nenhuma pagina nem o README afirma 'sem analytics' ou 'sem requisicao externa' (inclusive no JSON-LD)", () => {
+  const textos = { ...PAGINAS, "README.md": ler("../README.md"), "public/llms.txt": ler("../public/llms.txt") };
+  const proibido = /nem analytics|sem analytics|nem requisi[cç][aã]o (a sites )?externa|nem requisi[cç][aã]o a sites externos|nenhuma requisi[cç][aã]o externa/i;
+  for (const [nome, texto] of Object.entries(textos)) {
+    assert.doesNotMatch(texto, proibido, `${nome}: afirma que nao ha analytics/requisicao externa`);
+  }
+  // O JSON-LD tem que dizer o mesmo que o texto visivel: o unico acesso externo e' o beacon.
+  const ld = JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(PAGINAS["public/sobre/index.html"])![1]);
+  const respostas = JSON.stringify(ld);
+  assert.match(respostas, /Cloudflare Web Analytics, sem cookies/);
+});

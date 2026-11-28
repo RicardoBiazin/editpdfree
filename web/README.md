@@ -6,7 +6,7 @@ A versão web do [EditPDFree](https://github.com/RicardoBiazin/editpdfree): um e
 
 **Seus arquivos não saem do seu computador.** O PDF é aberto, editado e salvo aqui mesmo, pelo [MuPDF](https://mupdf.com) compilado para WebAssembly ([MuPDF.js](https://www.npmjs.com/package/mupdf)). Não há servidor recebendo arquivos: fontes, ícones, o motor `.wasm` e o OCR são servidos pelo próprio site. A única requisição externa é o beacon do Cloudflare Web Analytics (contagem anônima de visitas, sem cookies, que nunca vê o PDF). Depois da primeira visita o app funciona sem internet (PWA instalável).
 
-Versão **0.7.6**.
+Versão **0.7.7**.
 
 **Página de apresentação:** https://editpdfree.biazin.com.br/sobre/ — estática, sem o app, aberta a buscadores (é a única parte indexável do site).
 
