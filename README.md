@@ -1,5 +1,7 @@
 # EditPDFree
 
+**Página da ferramenta:** https://biazin.com.br/ferramentas/editpdfree/
+
 Editor de PDF gratuito e de código aberto para Windows, em português.
 
 ![versão](https://img.shields.io/badge/vers%C3%A3o-0.9.0-blue) ![licença](https://img.shields.io/badge/licen%C3%A7a-AGPL--3.0-green)
